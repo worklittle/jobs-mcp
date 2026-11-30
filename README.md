@@ -46,6 +46,13 @@ claude mcp add --transport http worklittle https://mcp.worklittle.com/
 codex mcp add worklittle --url https://mcp.worklittle.com/
 ```
 
+or install the plugin, which adds the server and the job skills:
+
+```bash
+codex plugin marketplace add worklittle/jobs-mcp
+codex plugin add worklittle-jobs@worklittle
+```
+
 ### Gemini CLI
 
 ```bash
@@ -101,12 +108,13 @@ Listings come from public employer career pages and the applicant tracking syste
 - The server runs on Cloudflare at `mcp.worklittle.com`. Signed-out calls can read public job data only.
 - OAuth tokens and API keys act for one Worklittle account, and the person can sign out with `logout_connected_account` or revoke keys in [Settings](https://worklittle.com/settings).
 - How account data is kept and deleted: [worklittle.com/privacy](https://worklittle.com/privacy).
-- Maintained by Worklittle. Security reports: security@worklittle.com.
+- Maintained by Worklittle. Security reports: security@worklittle.com ([SECURITY.md](SECURITY.md)).
 
 ## Files in this repo
 
 - Official MCP Registry: `server.json` (`io.github.worklittle/jobs`)
 - Claude plugin: `.claude-plugin/plugin.json`
+- Codex plugin: `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`
 - Cursor plugin: `.cursor-plugin/` and `mcp.json`
 - Gemini CLI extension: `gemini-extension.json`
 - Agent skills: `skills/` (`npx skills add worklittle/jobs-mcp`)
