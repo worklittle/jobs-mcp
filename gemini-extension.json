@@ -1,0 +1,10 @@
+{
+  "name": "worklittle",
+  "version": "1.2.1",
+  "description": "Free job search and apply MCP. Search 7.5M+ jobs from company career pages and apply for the user.",
+  "mcpServers": {
+    "worklittle": {
+      "httpUrl": "https://mcp.worklittle.com/"
+    }
+  }
+}

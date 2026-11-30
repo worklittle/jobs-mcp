@@ -1,65 +1,125 @@
-# Worklittle Jobs
+# Worklittle Jobs MCP
 
-Find jobs near you and apply to them instantly. Worklittle searches over 7.5 million job listings with filters like visa status, distance and salary, recommends the ones that fit you, and applies to one or several at once from your Worklittle account.
+Worklittle is a free job search API and MCP server that lets AI agents search 7.5M+ open jobs from over 52,000 company career pages and apply to them for the user.
 
-Public MCP connector and plugin files for [Worklittle](https://worklittle.com). This repository contains skill instructions, a plugin manifest, and a pointer to the public MCP URL. It does not contain API keys, OAuth secrets, or private product source.
+- Remote MCP (Streamable HTTP): `https://mcp.worklittle.com/`
+- Search needs no sign-in and no API key
+- Every job links to the employer's own posting, and the catalog refreshes hourly
+- With the person's permission, agents apply, write resumes and cover letters, and track applications
 
-## What users get
+[Listed in Awesome MCP Servers](https://github.com/Sagargupta16/awesome-mcp-servers) · [Docs](https://docs.worklittle.com/mcp) · [Privacy](https://worklittle.com/privacy)
 
-- Remote MCP at `https://mcp.worklittle.com/`
-- Search with visa, distance, salary, and other filters
-- Connect a Worklittle account to apply to one or several jobs instantly and save jobs
+## Tools
+
+| Tool | What it does | Sign-in |
+| --- | --- | --- |
+| `search_jobs` | Search by role, place, distance, pay, remote, job type and visa sponsorship | No |
+| `get_job_details` | Full description, pay and the employer's apply link for one job | No |
+| `search_companies` | Find companies and their open jobs | No |
+| `get_market_overview` | Job counts, remote share, top employers and pay ranges for a role or place | No |
+| `create_resume`, `create_cover_letter` | Write a resume or cover letter tailored to a job | Yes |
+| `get_my_profile`, `update_my_profile` | Read or update the person's job profile | Yes |
+| `apply_for_job`, `check_application_status`, `stop_application` | Submit an application for the person, follow it, or stop it | Yes |
+| `list_applications`, `update_application`, `add_applied_job` | Track the person's applications | Yes |
+| `create_sign_in_link`, `logout_connected_account` | Connect or disconnect the person's Worklittle account | n/a |
+
+Every tool carries MCP annotations (`readOnlyHint`, `destructiveHint`) so clients can ask before write actions.
+
+## What is free
+
+- Searching jobs, job details, companies and market data is free with no account.
+- A Worklittle account is free and is needed for the profile, resumes, cover letters and applications.
 
 ## Connect
 
-Remote Streamable HTTP (any MCP client):
+Any client that supports remote MCP takes the URL `https://mcp.worklittle.com/`. Search works with no headers. To act for a person, sign in with OAuth when the client asks, or send a Worklittle API key from [worklittle.com/settings](https://worklittle.com/settings) as `Authorization: Bearer sk-wl-api01-...`.
 
-```
-https://mcp.worklittle.com/
-```
-
-Add that URL in ChatGPT, VS Code, Cursor, Claude, Codex, or another app that supports remote MCP. Docs for each client: https://docs.worklittle.com/mcp
-
-Claude Code (this is the Claude CLI, not the connector name):
+### Claude Code
 
 ```bash
 claude mcp add --transport http worklittle https://mcp.worklittle.com/
 ```
 
-Docs: https://docs.worklittle.com/mcp  
-Privacy: https://worklittle.com/privacy  
-Support: hello@worklittle.com
-
-
-## Client manifests
-
-The same remote MCP and skills work in Cursor, Claude, ChatGPT, VS Code, Codex, and other clients. Each host just looks for its own files:
-
-- Claude Code / Claude plugin directory: `.claude-plugin/plugin.json`
-- Cursor Marketplace: `.cursor-plugin/` plus `mcp.json` (Cursor’s required filename)
-- Official MCP Registry: `server.json`
-- Skills (`npx skills add`): `skills/`
-
-Cursor’s reviewer script is in this repo so a marketplace submit matches their [plugin template](https://github.com/cursor/plugin-template). It does not make this a Cursor-only project.
+### Codex
 
 ```bash
-node scripts/validate-template.mjs
+codex mcp add worklittle --url https://mcp.worklittle.com/
 ```
 
-## Agent skills
-
-Install the public job-search skills into Cursor, Codex, Claude Code, and other agents:
+### Gemini CLI
 
 ```bash
-npx skills add worklittle/jobs-mcp
+gemini extensions install https://github.com/worklittle/jobs-mcp
 ```
 
-Browse them on [skills.sh](https://skills.sh). Docs also publish skills at `https://docs.worklittle.com`.
+or
+
+```bash
+gemini mcp add --transport http worklittle https://mcp.worklittle.com/
+```
+
+### Hermes Agent
+
+Add this to `~/.hermes/config.yaml`, then run `hermes mcp test worklittle` and `/reload mcp` in a session.
+
+```yaml
+mcp_servers:
+  worklittle:
+    url: "https://mcp.worklittle.com/"
+    # Optional, to apply and manage applications for the person:
+    # auth: oauth
+```
+
+Use case: ask Hermes "find remote support jobs paying over $25 an hour that sponsor visas" from Telegram or Discord, then "apply to the first two" once your account is connected.
+
+### OpenClaw
+
+```bash
+openclaw mcp set worklittle '{"url":"https://mcp.worklittle.com/","transport":"streamable-http"}'
+openclaw mcp probe worklittle --json
+```
+
+Use case: an OpenClaw agent that checks for new jobs matching your profile each morning and sends you the best ones.
+
+### Cursor, VS Code, ChatGPT, Claude
+
+Add `https://mcp.worklittle.com/` as a custom connector or MCP server. One-click links for each client: [docs.worklittle.com/mcp](https://docs.worklittle.com/mcp).
+
+## How applying works
+
+- `apply_for_job` submits a real application on the employer's own form, using the person's Worklittle profile and resume.
+- It needs the person's connected account. Agents should confirm the job with the person before calling it.
+- The person can follow every application with `check_application_status` and stop it with `stop_application`.
+
+## Where the data comes from
+
+Listings come from public employer career pages and the applicant tracking systems employers use. Each job links to the employer's posting, and closed jobs leave the catalog. Pay, visa sponsorship and other details come from the posting itself. Worklittle is not the employer or a recruiter, so check the employer's posting before relying on those details.
+
+## Security and privacy
+
+- This repository holds client manifests, skills and setup files. It holds no keys or secrets.
+- The server runs on Cloudflare at `mcp.worklittle.com`. Signed-out calls can read public job data only.
+- OAuth tokens and API keys act for one Worklittle account, and the person can sign out with `logout_connected_account` or revoke keys in [Settings](https://worklittle.com/settings).
+- How account data is kept and deleted: [worklittle.com/privacy](https://worklittle.com/privacy).
+- Maintained by Worklittle. Security reports: security@worklittle.com.
+
+## Files in this repo
+
+- Official MCP Registry: `server.json` (`io.github.worklittle/jobs`)
+- Claude plugin: `.claude-plugin/plugin.json`
+- Cursor plugin: `.cursor-plugin/` and `mcp.json`
+- Gemini CLI extension: `gemini-extension.json`
+- Agent skills: `skills/` (`npx skills add worklittle/jobs-mcp`)
+- Glama: `glama.json`
+
+Validate the Cursor plugin template with `node scripts/validate-template.mjs`.
+
+## More ways to use Worklittle
+
+- REST API: `https://api.worklittle.com` ([docs](https://docs.worklittle.com))
+- SDKs: `npm install worklittle`, `pip install worklittle`
+- Worklittle Business: an applicant tracking and HR system with its own API and MCP tools for posting jobs, moving candidates through stages, interviews, offers and employees ([worklittle.com/business](https://worklittle.com/business))
 
 ## License
 
 MIT
-
-## Directories
-
-Listed in the [Claude Market MCP directory](https://www.claudemarket.ai/mcp).
