@@ -1,0 +1,22 @@
+identity:
+  name: get_job_details
+  author: worklittle
+  label:
+    en_US: Get Job Details
+description:
+  human:
+    en_US: Get the full description, pay, level and locations for one job.
+  llm: Get full details for one job by its id from search_jobs, including the description, pay when listed, seniority, locations and the employer's posting link.
+parameters:
+  - name: job_id
+    type: string
+    required: true
+    label:
+      en_US: Job ID
+    human_description:
+      en_US: The job id returned by Search Jobs.
+    llm_description: The job id returned by search_jobs. Never guess an id.
+    form: llm
+extra:
+  python:
+    source: tools/get_job_details.py

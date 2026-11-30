@@ -1,0 +1,96 @@
+identity:
+  name: search_jobs
+  author: worklittle
+  label:
+    en_US: Search Jobs
+description:
+  human:
+    en_US: Search open jobs by title, skill or company, with optional location, workplace and recency filters.
+  llm: Search open jobs from company career pages. Returns title, company, locations, pay when listed, job id and a direct link to the employer's posting. Use get_job_details with a job id for the full description.
+parameters:
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: Query
+    human_description:
+      en_US: Job title, skill or company, for example "nurse" or "data analyst".
+    llm_description: Free-text search over job title, company and keywords.
+    form: llm
+  - name: location
+    type: string
+    required: false
+    label:
+      en_US: Location
+    human_description:
+      en_US: City, state or country, for example "Austin, TX".
+    llm_description: City, state or country to filter by, for example "Austin, TX" or "Germany".
+    form: llm
+  - name: workplace_type
+    type: select
+    required: false
+    label:
+      en_US: Workplace
+    human_description:
+      en_US: Remote, hybrid or on-site.
+    llm_description: Filter by workplace type. One of remote, hybrid, on_site.
+    form: llm
+    options:
+      - value: remote
+        label:
+          en_US: Remote
+      - value: hybrid
+        label:
+          en_US: Hybrid
+      - value: on_site
+        label:
+          en_US: On-site
+  - name: employment_type
+    type: select
+    required: false
+    label:
+      en_US: Employment Type
+    human_description:
+      en_US: Full-time, part-time, contract, internship or temporary.
+    llm_description: Filter by employment type. One of full_time, part_time, contract, internship, temporary.
+    form: llm
+    options:
+      - value: full_time
+        label:
+          en_US: Full-time
+      - value: part_time
+        label:
+          en_US: Part-time
+      - value: contract
+        label:
+          en_US: Contract
+      - value: internship
+        label:
+          en_US: Internship
+      - value: temporary
+        label:
+          en_US: Temporary
+  - name: posted_within_days
+    type: number
+    required: false
+    label:
+      en_US: Posted Within Days
+    human_description:
+      en_US: Only jobs posted in the last N days.
+    llm_description: Only return jobs posted within this many days.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    label:
+      en_US: Limit
+    human_description:
+      en_US: Number of jobs to return (1 to 50, default 10).
+    llm_description: Number of jobs to return, 1 to 50. Default 10.
+    form: form
+extra:
+  python:
+    source: tools/search_jobs.py

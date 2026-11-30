@@ -1,0 +1,28 @@
+identity:
+  author: worklittle
+  name: worklittle
+  label:
+    en_US: Worklittle
+  description:
+    en_US: Search 7.5M+ open jobs from company career pages and get full job details.
+  icon: icon.png
+  tags:
+    - search
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Worklittle API Key
+    placeholder:
+      en_US: sk-wl-api01-...
+    help:
+      en_US: Create an API key with the jobs:read permission at worklittle.com/business/api-keys. Paste the key without "Bearer".
+    url: https://worklittle.com/business/api-keys
+tools:
+  - tools/search_jobs.yaml
+  - tools/get_job_details.yaml
+extra:
+  python:
+    source: provider/worklittle.py
