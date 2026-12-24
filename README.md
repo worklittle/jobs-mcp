@@ -1,5 +1,7 @@
 # Worklittle Jobs MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-worklittle-jobs-mcp-82c59837/badge.svg)](https://www.tensorblock.co/mcp/servers/github-worklittle-jobs-mcp-82c59837)
+
 Worklittle is a free job search API and MCP server that lets AI agents search 7.5M+ open jobs from over 52,000 company career pages and apply to them for the user.
 
 - Remote MCP (Streamable HTTP): `https://mcp.worklittle.com/`
